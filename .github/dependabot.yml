@@ -1,0 +1,58 @@
+version: 2
+
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: Etc/UTC
+      labels:
+          - dependencies
+      cooldown:
+          semver-patch-days: 3
+          semver-minor-days: 7
+          semver-major-days: 30
+      groups:
+          react-peers:
+              patterns:
+                  - react
+                  - react-dom
+                  - '@types/react'
+              update-types:
+                  - patch
+                  - minor
+
+          next-eslint:
+              patterns:
+                  - next
+                  - eslint-config-next
+              update-types:
+                  - patch
+                  - minor
+          test-tooling:
+              patterns:
+                  - jest
+                  - jest-environment-jsdom
+                  - '@testing-library/*'
+              update-types:
+                  - patch
+                  - minor
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: '09:00'
+          timezone: Etc/UTC
+      labels:
+          - dependencies
+      groups:
+          minor-patch-actions:
+              patterns:
+                  - '*'
+              update-types:
+                  - patch
+                  - minor
