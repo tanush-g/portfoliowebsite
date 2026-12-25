@@ -6,10 +6,16 @@
         "dev": "next dev --turbopack -H 0.0.0.0",
         "build": "next build",
         "start": "next start",
+        "test": "jest --watch",
+        "test:ci": "jest --ci --runInBand",
+        "check:ci": "npm run lint && npm run prettier:check",
+        "check:push": "npm run check:ci && npm run test:ci",
+        "check": "npm run check:push && npm run build",
         "prettier": "prettier --write .",
         "prettier:check": "prettier --check .",
         "lint": "eslint .",
-        "lint:fix": "eslint . --fix"
+        "lint:fix": "eslint . --fix",
+        "prepare": "husky"
     },
     "keywords": [],
     "author": "Tanush Gautam",
@@ -32,10 +38,24 @@
         "three": "^0.172.0"
     },
     "devDependencies": {
+        "@testing-library/dom": "10.4.2",
+        "@testing-library/jest-dom": "8.0.0",
+        "@testing-library/react": "16.3.3",
         "eslint": "^9.18.0",
         "eslint-config-next": "^16.2.4",
         "eslint-plugin-react": "^7.37.5",
         "eslint-plugin-react-hooks": "^7.1.1",
+        "husky": "9.1.7",
+        "jest": "30.5.2",
+        "jest-environment-jsdom": "30.5.2",
+        "lint-staged": "16.2.7",
         "prettier": "^3.4.2"
+    },
+    "lint-staged": {
+        "*.{js,jsx}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "!(*.js|*.jsx)": "prettier --write --ignore-unknown"
     }
 }
