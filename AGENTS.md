@@ -16,6 +16,11 @@
 ## Safety and workflow
 
 - Never commit credentials. Keep local `.env*` files out of version control; use environment variables or the host's secret store for credentials.
-- Do not push to `main`, push branches, create or merge pull requests, or change GitHub settings without explicit approval in chat. Ask before working directly on `main`.
+- Never commit directly on `main`; use short-lived feature branches. Stage only the intended paths or hunks—never `git add -A`. Make one concern per commit with an imperative subject (`[optional-ticket] Summary`); include tests with the code they cover. Keep each commit independently green. Package manifests and their lockfile update together; standalone formatting-only, lockfile-repair, and agent-tooling work gets its own commit. Never use `--no-verify`.
+- Clarify ambiguity with targeted questions and recommend the simplest design with trade-offs. Approval is specific to the named action: ask in chat before pushes, PR creation, GitHub settings/rulesets, installs/upgrades, force operations, or hosting writes. Ask before starting work directly on `main`.
+- Verify versions, configuration, and platform behavior against official docs or live state rather than memory; date-stamp volatile facts in permanent docs.
+- Format and lint touched files only; do not run repo-wide autofixes. Fix issues by refactoring rather than adding ESLint disables or ignore entries. Remove dead code/dependencies instead of suppressing findings. Run the relevant check ladder before finishing.
+- Destructive Git operations and force pushes are never automatic. Never print credentials; redact sensitive command output.
 - Dependabot pull requests are reviewed and merged manually. Do not add PR-creation or auto-merge automation.
 - Vercel's GitHub integration owns preview and production builds/deployments. Do not add a duplicate CI production build without an explicit reason.
+- Keep this file short and current: living repository facts and commands only. Put one-off details in task/PR notes and update stale guidance in the same change.

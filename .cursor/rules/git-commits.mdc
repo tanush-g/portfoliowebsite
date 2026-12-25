@@ -1,0 +1,10 @@
+---
+description: Commit and branch safety for this solo-maintained repository
+globs: []
+alwaysApply: true
+---
+
+- Work on a short-lived feature branch; never commit directly on `main`.
+- Stage only the intended paths or hunks; never use `git add -A` or `--no-verify`.
+- Make one concern per commit with an imperative subject; include tests with the code they cover and keep each commit green.
+- Package manifests and their lockfile update together. Keep standalone formatting-only, lockfile-repair, and agent-tooling changes in separate commits.

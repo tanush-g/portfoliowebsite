@@ -1,0 +1,9 @@
+---
+description: Clarify ambiguous requests and gate external or irreversible actions
+globs: []
+alwaysApply: true
+---
+
+- Ask targeted questions when requirements are ambiguous; recommend the simplest design and state the relevant trade-offs.
+- Treat approval as specific to the action named. Ask in chat before installs/upgrades, pushes, PR creation, GitHub settings/rulesets, force operations, or hosting writes.
+- Never assume approval for a follow-on action; ask before working directly on `main`.
