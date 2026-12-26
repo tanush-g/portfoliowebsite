@@ -1,26 +1,16 @@
 {
     "mcpServers": {
         "next-devtools": {
+            "type": "stdio",
             "command": "npx",
             "args": ["-y", "next-devtools-mcp@0.4.2"]
         },
         "github": {
-            "command": "docker",
-            "args": [
-                "run",
-                "-i",
-                "--rm",
-                "-e",
-                "GITHUB_PERSONAL_ACCESS_TOKEN",
-                "-e",
-                "GITHUB_READ_ONLY",
-                "-e",
-                "GITHUB_TOOLSETS",
-                "ghcr.io/github/github-mcp-server:v2.4.2"
-            ],
-            "env": {
-                "GITHUB_READ_ONLY": "1",
-                "GITHUB_TOOLSETS": "repos,actions,code_security,dependabot"
+            "url": "https://api.githubcopilot.com/mcp/",
+            "headers": {
+                "Authorization": "Bearer ${env:GITHUB_PERSONAL_ACCESS_TOKEN}",
+                "X-MCP-Readonly": "true",
+                "X-MCP-Toolsets": "repos,actions,code_security,dependabot"
             }
         }
     }
